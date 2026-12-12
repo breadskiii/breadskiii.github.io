@@ -1,0 +1,198 @@
+
+/* Basic page setup */
+:root {
+    --board-color: #3b0065e0;
+    --text-color: #fcd7ff;
+    --button-color: #7B0087;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-color: #080b18;
+
+    /* Your illustrated space background */
+    background-image: url("images/base+1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+
+    text-align: center;
+}
+
+.universe {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    padding: clamp(16px, 4vw, 40px);
+    overflow: hidden;
+    position: relative;
+}
+
+.main-board {
+    position: relative;
+    z-index: 1;
+
+    width: min(90%, 650px);
+    max-width: 650px;
+
+    min-height: 320px;
+    padding: clamp(24px, 6vw, 40px);
+    background-color: var(--board-color);
+    border-radius: 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+#reveal-button {
+    padding: 12px 24px;
+    margin-top: 20px;
+    background-color: var(--button-color);
+    color: var(--text-color);
+    border: 2px solid var(--button-color);
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+#birthday-message {
+    margin-top: 25px;
+}
+
+.orbit-system {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(92vw, 760px);
+    aspect-ratio: 2 / 1;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.orbit {
+    position: absolute;
+    inset: 0;
+}
+
+.orbit-one {
+    transform: rotate(35deg);
+}
+
+.orbit-two {
+    transform: rotate(-25deg);
+}
+
+.orbit-path {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(244, 149, 255, 0);
+    border-radius: 50%;
+}
+
+.planet-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: planet-orbit 13.07s linear infinite;
+}
+
+.orbit-two .planet-track {
+    animation-duration: 9.69s;
+    animation-direction: reverse;
+}
+
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #8bdcff;
+    background-image: var(--planet-image);
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 0 12px #8bdcff;
+    transform: translate(-50%, -50%);
+    animation: planet-spin 8s linear infinite;
+}
+
+.planet.planet-two {
+    display: block;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    background: none;
+    background-image: var(--planet-two-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 0 6px #ffd36a);
+    animation-duration: 12s;
+    animation-direction: reverse;
+}
+
+.planet-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.saturn-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 54px;
+    height: auto;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes planet-orbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes planet-spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
