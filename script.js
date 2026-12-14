@@ -35,3 +35,7 @@ function createHeartBurst(button) {
     setTimeout(() => particle.remove(), 1200);
   }
 }
+
+if (!letter.classList.contains("show")) {
+  createHeartBurst(letterButton);
+}
